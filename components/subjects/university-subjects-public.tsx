@@ -17,7 +17,7 @@ import {
   getCompletionBadgeConfig,
   isSubjectFailed,
   getGradeBadgeConfig,
-  getCzechPointsWord,
+  formatPoints,
   getCzechCreditsWord,
   getCreditsAndHoursDisplay,
   getSubjectStateBadgeConfig,
@@ -243,7 +243,7 @@ export function UniversitySubjectsPublic({ subjects }: StudySubjectsPublicProps)
                                   {subject.grade}
                                 </span>
                                 <span className="text-sm text-muted-foreground">
-                                  ({subject.points} {getCzechPointsWord(subject.points!)})
+                                  ({formatPoints(subject.points!)})
                                 </span>
                               </div>
                             )
@@ -264,7 +264,7 @@ export function UniversitySubjectsPublic({ subjects }: StudySubjectsPublicProps)
                           if (hasPoints) {
                             return (
                               <span className="text-sm text-muted-foreground">
-                                {subject.points} {getCzechPointsWord(subject.points!)}
+                                {formatPoints(subject.points!)}
                               </span>
                             )
                           }

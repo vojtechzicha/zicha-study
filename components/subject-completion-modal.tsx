@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Save } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { isFieldVisibleForState, requiresCredit, requiresExam } from "@/lib/status-utils"
+import { isFieldVisibleForState, parsePoints, requiresCredit, requiresExam } from "@/lib/status-utils"
 
 interface Subject {
   id: string
@@ -64,7 +64,7 @@ export function SubjectCompletionModal({
     }
 
     if (isFieldVisibleForState("points", currentState) && formData.points) {
-      updates.points = Number.parseInt(formData.points)
+      updates.points = parsePoints(formData.points)
     }
     if (isFieldVisibleForState("grade", currentState) && formData.grade) {
       updates.grade = formData.grade
@@ -119,6 +119,7 @@ export function SubjectCompletionModal({
               <Input
                 id="points"
                 type="number"
+                step="any"
                 value={formData.points}
                 onChange={(e) => setFormData({ ...formData, points: e.target.value })}
                 min="0"

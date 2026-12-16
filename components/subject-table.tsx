@@ -39,7 +39,7 @@ import {
   requiresExam,
   getCompletionBadgeConfig,
   getGradeBadgeConfig,
-  getCzechPointsWord,
+  formatPoints,
   getCzechCreditsWord,
   getCzechSubjectsWord,
   getCreditsAndHoursDisplay
@@ -502,7 +502,7 @@ export function SubjectTable({ subjects, loading, onUpdate, hideFilters = false,
                                   <span className={`px-2 py-1 rounded text-sm font-medium ${gradeConfig.className}`} style={gradeConfig.style}>
                                     {subject.grade}
                                   </span>
-                                  <span className="text-sm text-muted-foreground">({subject.points} {getCzechPointsWord(subject.points!)})</span>
+                                  <span className="text-sm text-muted-foreground">({formatPoints(subject.points!)})</span>
                                 </div>
                               )
                             }
@@ -517,7 +517,7 @@ export function SubjectTable({ subjects, loading, onUpdate, hideFilters = false,
                             }
 
                             if (hasPoints) {
-                              return <span className="text-sm text-muted-foreground">{subject.points} {getCzechPointsWord(subject.points!)}</span>
+                              return <span className="text-sm text-muted-foreground">{formatPoints(subject.points!)}</span>
                             }
                           })()}
                         </TableCell>
