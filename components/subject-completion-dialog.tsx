@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { parsePoints } from "@/lib/status-utils"
 
 interface Subject {
   id: string
@@ -56,8 +57,8 @@ export function SubjectCompletionDialog({
     } = {}
 
     if (points) {
-      const pointsNum = Number.parseInt(points)
-      if (!Number.isNaN(pointsNum)) {
+      const pointsNum = parsePoints(points)
+      if (pointsNum !== null) {
         data.points = pointsNum
       }
     }
@@ -123,6 +124,7 @@ export function SubjectCompletionDialog({
             <Input
               id="points"
               type="number"
+              step="any"
               min="0"
               max="100"
               value={points}

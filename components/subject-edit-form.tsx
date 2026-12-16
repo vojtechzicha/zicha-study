@@ -27,7 +27,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { SubjectState, isFieldVisibleForState, getSubjectStateText, getSubjectStatus, requiresCredit, requiresExam } from "@/lib/status-utils"
+import { SubjectState, isFieldVisibleForState, getSubjectStateText, getSubjectStatus, parsePoints, requiresCredit, requiresExam } from "@/lib/status-utils"
 import { DepartmentAutocomplete } from "@/components/department-autocomplete"
 import { useDepartments } from "@/hooks/use-departments"
 
@@ -115,7 +115,7 @@ export function SubjectEditForm({ subject, open, onClose, onSuccess, examSchedul
       subject_type: formData.subject_type,
       credits: formData.credits,
       hours: formData.hours || null,
-      points: isFieldVisibleForState("points", subjectState) && formData.points ? Number.parseInt(formData.points) : null,
+      points: isFieldVisibleForState("points", subjectState) ? parsePoints(formData.points) : null,
       grade: isFieldVisibleForState("grade", subjectState) ? (formData.grade || null) : null,
       lecturer: formData.lecturer || null,
       department: formData.department || null,
@@ -331,6 +331,7 @@ export function SubjectEditForm({ subject, open, onClose, onSuccess, examSchedul
                     <Input
                       id="points"
                       type="number"
+                      step="any"
                       value={formData.points}
                       onChange={(e) => setFormData({ ...formData, points: e.target.value })}
                       min="0"

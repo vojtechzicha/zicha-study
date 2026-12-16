@@ -28,7 +28,7 @@ const subjectFields = z
     subject_type: enumOf(SUBJECT_TYPES),
     credits: z.number().min(0).max(100),
     hours: z.number().min(0).max(10000).nullable(),
-    points: z.number().int().min(0).max(1000).nullable(),
+    points: z.number().min(0).max(1000).nullable().describe("Decimals allowed, e.g. 24.5."),
     grade: optionalText(10).describe('E.g. "A"–"F", "1", "1-", "Z".'),
     department: optionalText(200),
     final_date: isoDate.nullable().describe("Date the subject was completed."),

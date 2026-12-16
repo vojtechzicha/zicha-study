@@ -148,9 +148,21 @@ export const getGradeBadgeConfig = (grade: string, subject: Pick<Subject, 'compl
   }
 }
 
-// Czech plurals: 1 → singular, 2–4 → nominative plural, otherwise genitive plural
+// Czech plurals: 1 → singular, 2–4 → nominative plural, otherwise genitive plural; decimals → genitive singular
 export const getCzechPointsWord = (points: number): string => {
+  if (!Number.isInteger(points)) return 'bodu'
   return points === 1 ? 'bod' : points >= 2 && points <= 4 ? 'body' : 'bodů'
+}
+
+// "24,5 bodu", "85 bodů"
+export const formatPoints = (points: number): string => {
+  return `${points.toLocaleString('cs-CZ', { maximumFractionDigits: 2 })}\u00a0${getCzechPointsWord(points)}`
+}
+
+// Value of a points input; decimals are kept (24.5 or 24,5), an empty or invalid value is null
+export const parsePoints = (value: string): number | null => {
+  const points = Number.parseFloat(value.replace(',', '.'))
+  return Number.isFinite(points) ? Math.round(points * 100) / 100 : null
 }
 
 export const getCzechHoursWord = (hours: number): string => {

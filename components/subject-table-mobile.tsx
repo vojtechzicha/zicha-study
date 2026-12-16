@@ -39,7 +39,7 @@ import {
   requiresExam,
   getCompletionBadgeConfig,
   getGradeBadgeConfig,
-  getCzechPointsWord,
+  formatPoints,
   getCzechCreditsWord,
   getCzechSubjectsWord,
   getCreditsAndHoursDisplayMobile
@@ -425,7 +425,7 @@ export function SubjectTableMobile({ subjects, loading, onUpdate, study, examSch
                           })()}
                           {isFieldVisibleForState("points", subjectState) && subject.points && (
                             <span className="text-sm text-muted-foreground">
-                              ({subject.points} {getCzechPointsWord(subject.points)})
+                              ({formatPoints(subject.points)})
                             </span>
                           )}
                         </div>
@@ -437,7 +437,7 @@ export function SubjectTableMobile({ subjects, loading, onUpdate, study, examSch
                         <span className="text-muted-foreground">Body:</span>
                         <div className="mt-1">
                           <span className="text-sm text-muted-foreground">
-                            {subject.points} {getCzechPointsWord(subject.points)}
+                            {formatPoints(subject.points)}
                           </span>
                         </div>
                       </div>

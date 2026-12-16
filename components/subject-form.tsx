@@ -13,7 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Save } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { SubjectState, isFieldVisibleForState, getSubjectStateText, requiresCredit, requiresExam } from "@/lib/status-utils"
+import { SubjectState, isFieldVisibleForState, getSubjectStateText, parsePoints, requiresCredit, requiresExam } from "@/lib/status-utils"
 import { DepartmentAutocomplete } from "@/components/department-autocomplete"
 import { useDepartments } from "@/hooks/use-departments"
 
@@ -78,7 +78,7 @@ export function SubjectForm({ study, onClose, onSuccess }: SubjectFormProps) {
       subject_type: formData.subject_type,
       credits: formData.credits,
       hours: formData.hours || null,
-      points: isFieldVisibleForState("points", subjectState) && formData.points ? Number.parseInt(formData.points) : null,
+      points: isFieldVisibleForState("points", subjectState) ? parsePoints(formData.points) : null,
       grade: isFieldVisibleForState("grade", subjectState) ? (formData.grade || null) : null,
       lecturer: formData.lecturer || null,
       department: formData.department || null,
@@ -254,6 +254,7 @@ export function SubjectForm({ study, onClose, onSuccess }: SubjectFormProps) {
               <Input
                 id="points"
                 type="number"
+                step="any"
                 value={formData.points}
                 onChange={(e) => setFormData({ ...formData, points: e.target.value })}
                 min="0"
